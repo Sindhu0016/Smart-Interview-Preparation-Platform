@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Interview Preparation</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo" data-page="home">Smart Interview Preparation</a>
+      <div id="nav-links" class="nav-links"></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="page-home" class="page">
+      <div class="hero">
+        <h1>Start Your Interview with <span class="accent">AI</span></h1>
+        <p>AI-powered mock interviews, concept quizzes, and coding challenges — fresh questions every attempt.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" data-page="register">Get Started</button>
+          <button class="btn btn-secondary" data-page="login">Login</button>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Mock Interview</h3><p>AI asks unique questions each session with instant feedback.</p></div>
+        <div class="card"><h3>MCQ Quiz</h3><p>Concept and coding multiple-choice questions powered by AI.</p></div>
+        <div class="card"><h3>Coding Lab</h3><p>Challenges in Python, Java, JS, C++, and C.</p></div>
+      </div>
+    </section>
+
+    <section id="page-login" class="page hidden">
+      <h2>Login</h2>
+      <form id="login-form" class="card form-card">
+        <label>Email<input type="email" id="login-email" required /></label>
+        <label>Password<input type="password" id="login-password" required /></label>
+        <p id="login-error" class="error"></p>
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+    </section>
+
+    <section id="page-register" class="page hidden">
+      <h2>Create Account</h2>
+      <form id="register-form" class="card form-card">
+        <label>Name<input id="register-name" required /></label>
+        <label>Email<input type="email" id="register-email" required /></label>
+        <label>Password<input type="password" id="register-password" required minlength="6" /></label>
+        <p id="register-error" class="error"></p>
+        <button type="submit" class="btn btn-primary">Register</button>
+      </form>
+    </section>
+
+    <section id="page-dashboard" class="page hidden">
+      <h2>Dashboard</h2>
+      <div id="stats" class="grid-4"></div>
+      <div class="grid-2" style="margin-top:24px">
+        <div class="card"><h3>Recommendations</h3><ul id="recommendations"></ul></div>
+        <div class="card"><h3>Recent Activity</h3><ul id="activity"></ul></div>
+      </div>
+    </section>
+
+    <section id="page-skills" class="page hidden">
+      <h2>Select Skills</h2>
+      <div id="skills-list" class="card"></div>
+      <button id="save-skills" class="btn btn-primary" style="margin-top:16px">Save Skills</button>
+      <p id="skills-msg" class="success"></p>
+    </section>
+
+  <!-- MCQ QUIZ -->
+    <section id="page-mcq" class="page hidden">
+      <h2>Practice Quiz (MCQ)</h2>
+      <p class="muted">AI generates a new question each attempt. Answers are revealed only after you submit.</p>
+      <div class="card">
+        <div class="grid-2">
+          <label>Skill<select id="mcq-skill"></select></label>
+          <label>Type<select id="mcq-category"><option value="concept">Concepts</option><option value="coding">Coding Concepts</option></select></label>
+        </div>
+        <label>Difficulty<select id="mcq-difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select></label>
+        <button id="start-mcq" class="btn btn-primary" style="margin-top:12px">Get New Question</button>
+      </div>
+      <div id="mcq-area" class="card hidden" style="margin-top:16px">
+        <p id="mcq-question" class="mcq-q"></p>
+        <div id="mcq-options"></div>
+        <button id="submit-mcq" class="btn btn-primary" style="margin-top:16px">Submit Answer</button>
+        <div id="mcq-result" class="hidden" style="margin-top:16px"></div>
+      </div>
+    </section>
+
+    <section id="page-mock" class="page hidden">
+      <h2>Mock Interview</h2>
+      <p class="muted">Each session uses a fresh AI-generated question. No question bank is shown upfront.</p>
+      <div class="card">
+        <div class="grid-2">
+          <label>Skill<select id="mock-skill"><option value="">General</option></select></label>
+          <label>Difficulty<select id="mock-difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select></label>
+        </div>
+        <button id="start-mock" class="btn btn-primary">Start New Interview Question</button>
+      </div>
+      <div id="mock-area" class="card hidden" style="margin-top:16px">
+        <p class="muted" style="font-size:12px">Question revealed for this session only:</p>
+        <h3 id="mock-question"></h3>
+        <textarea id="mock-answer" rows="5" placeholder="Type your answer..."></textarea>
+        <button id="submit-mock" class="btn btn-primary" style="margin-top:12px">Submit Answer</button>
+        <div id="mock-feedback" class="hidden" style="margin-top:16px"></div>
+      </div>
+    </section>
+
+    <section id="page-coding" class="page hidden">
+      <h2>Coding Lab</h2>
+      <p class="muted">Get a unique challenge — choose language and difficulty. Problem appears only when you start.</p>
+      <div class="card">
+        <div class="grid-2">
+          <label>Language<select id="code-language">
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+            <option value="java">Java</option>
+            <option value="cpp">C++</option>
+            <option value="c">C</option>
+          </select></label>
+          <label>Difficulty<select id="code-difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select></label>
+        </div>
+        <button id="start-coding" class="btn btn-primary">Start New Challenge</button>
+      </div>
+      <div id="coding-area" class="hidden" style="margin-top:16px">
+        <div id="problem-detail" class="card"></div>
+        <textarea id="code-editor" rows="14"></textarea>
+        <button id="submit-code" class="btn btn-primary" style="margin-top:12px">Submit Solution</button>
+        <p id="code-result"></p>
+      </div>
+    </section>
+
+    <section id="page-profile" class="page hidden">
+      <h2>Profile</h2>
+      <div class="grid-2">
+        <div class="card" id="profile-info"></div>
+        <div class="card"><h3>My Skills</h3><div id="profile-skills"></div></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Mock Interview History</h3>
+        <p class="muted">Question text is hidden to keep practice authentic.</p>
+        <div id="mock-history"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
